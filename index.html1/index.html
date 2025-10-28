@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vico Bitácora</title>
+
+  <!-- Fuente Open Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+/* Tipografía general */
+body {
+  font-family: 'Open Sans', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Menú de navegación */
+nav {
+  background-color: #ff80b5;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 15px 0;
+  gap: 30px;
+}
+
+nav a {
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #ffe1f0;
+}
+
+/* Espaciado de secciones */
+section {
+  padding: 50px 20px; /* Reducción de 100px a 50px */
+  /* Eliminado: min-height: 100vh; */
+}
+
+/* Ajuste para que la primera sección (Bienvenida) no quede debajo del nav */
+#Bienvenida {
+  padding-top: 100px; /* Ajuste para el nav fijo */
+  background-image: url("img/FONDO BIENVENIDA.jpg");
+  background-size: 2000px 800px;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 100vh; /* Se mantiene solo en Bienvenida para la pantalla completa */
+}
+
+/* Ajuste para que la sección Bitacora no se pegue al nav */
+#Bitacora {
+  margin-top: 50px; /* Separación después del nav */
+}
+
+
+/* Header */
+header {
+  background-color: deeppink;
+  text-align: center;
+  margin-bottom: 50px;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+header p {
+  font-size: 120px;
+  color: white;
+  margin: 0;
+  font-weight: bold;
+}
+
+/* Rectángulos negros */
+.rectangulo {
+  width: 90%;
+  background-color: black;
+  margin: 40px auto;
+  padding: 20px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.rectangulo span {
+  color: hotpink;
+  font-size: 20px;
+}
+
+/* Contenedor hipertexto */
+.contenedor-hipertexto {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+  margin: 20px 40px;
+  flex-wrap: wrap;
+}
+
+.recuadro-rosa {
+  width: 300px;
+  height: 200px;
+  background-color: deeppink;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+}
+
+.titulo-recuadro {
+  font-size: 50px;
+  color: black;
+  margin: 0;
+  text-align: center;
+}
+
+.texto-explicativo, .texto {
+  max-width: 800px;
+}
+
+.texto-explicativo p, .texto p {
+  font-size: 18px;
+  text-align: justify;
+  margin: 0;
+}
+
+/* Contenedor secciones */
+.contenedor-secciones {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+/* Recuadros */
+.recuadro-actividad, .recuadro-shortcuts, .recuadro-negro, .recuadro-rosa-bocetos, .recuadro-rosa-joan {
+  width: 500px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 35px;
+  border-radius: 5px;
+  text-align: center;
+}
+
+.recuadro-actividad { background-color: black; color: deeppink; }
+.recuadro-shortcuts { background-color: deeppink; color: white; }
+.recuadro-negro { background-color: black; color: hotpink; }
+.recuadro-rosa-bocetos { background: linear-gradient(90deg, hotpink, deeppink); color: black; margin: 0 auto; }
+.recuadro-rosa-joan { background-color: deeppink; color: black; margin: 0 auto; }
+
+/* Imágenes */
+.seccion img, .img-joan {
+  margin-top: 10px;
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.img-joan {
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* Footer */
+footer {
+  background-color: #111;
+  color: white;
+  padding: 20px 0;
+  margin-top: 40px;
+  width: 100%;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  text-align: center;
+}
+
+.footer-container p { margin: 0; font-size: 14px; letter-spacing: 1px; }
+
+/* Sección favicon */
+.seccion-favicon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  margin-top: 60px;
+}
+
+.recuadro-negro {
+  background-color: #000;
+  color: #ff69b4;
+  text-align: center;
+  padding: 80px 20px;
+  border-radius: 12px;
+  width: 45%;
+}
+
+.recuadro-negro h2 { font-size: 32px; font-weight: 600; margin: 0; }
+
+.imagen-favicon {
+  width: 45%;
+  height: auto;
+}
+
+.imagen-favicon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+@media (max-width: 768px) {
+  header { height: 200px; }
+  header p { font-size: 60px; }
+  nav ul { flex-wrap: wrap; gap: 15px; }
+  .recuadro-actividad, .recuadro-shortcuts, .recuadro-negro, 
+  .recuadro-rosa-bocetos, .recuadro-rosa-joan { width: 100%; font-size: 25px; }
+  .titulo-recuadro { font-size: 35px; }
+  .seccion-favicon { flex-direction: column; }
+  .recuadro-negro, .imagen-favicon { width: 90%; }
+}
+
+/* Sección con fondo y overlay */
+.fondo-seccion {
+  position: relative;
+  background-image: url('img/diseno.jpg');
+  background-size: cover;
+  background-position: center;
+  width: 100%;
+  height: 500px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+.fondo-seccion .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(159, 101, 130, 0.5);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  z-index: 1;
+}
+
+.fondo-seccion .overlay h2,
+.fondo-seccion .overlay p {
+  position: relative; /* que z-index funcione */
+  z-index: 2;
+  margin: 10px 0;
+}
+
+.imagenes-verticales {
+  display: flex;
+  flex-direction: column; /* apila las imágenes verticalmente */
+  align-items: center; /* centrar horizontalmente */
+  gap: 20px; /* espacio entre imágenes */
+}
+
+.imagenes-verticales img {
+  width: 80%; /* ancho de las imágenes */
+  height: auto; /* mantiene proporción */
+  border-radius: 12px; /* bordes redondeados opcionales */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2); /* sombra ligera */
+  object-fit: cover;
+}
+
+/* Responsivo para celulares*/
+@media (max-width: 768px) {
+  .imagenes-verticales img {
+    width: 95%;
+  }
+}
+
+.rectangulo-rosa-ancho {
+  width: 100%; /* ocupa todo el ancho de la pantalla */
+  max-width: 1600px; /* opcional: limitar ancho máximo */
+  height: auto; /* Ajustado a auto para contener padding/texto */
+  background-color: deeppink; /* color rosa */
+  color: rgb(0, 0, 0); /* letras negras */
+  font-family: 'Open Sans', sans-serif; 
+  font-size: 30px; /* tamaño del texto */
+  font-weight: 600;
+  text-align: center;
+  padding: 40px 20px; /* alto del rectángulo */
+  border-radius: 20px; /* esquinas redondeadas */
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2); /* sombra ligera */
+}
+
+.img-figma {
+  display: block;
+  margin: 0 auto;
+  max-width: 90%;
+  height: auto;
+}
+
+  </style>
+</head>
+
+<body>
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vico Bitácora</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Tipografía general */
+    body {
+      font-family: 'Open Sans', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Menú de navegación */
+    nav {
+      background-color: #ff80b5;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+      margin: 0;
+      padding: 15px 0;
+      gap: 30px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffe1f0;
+    }
+
+    /* Espaciado de secciones */
+    section {
+      padding: 50px 20px; /* Reducido a 50px */
+      /* min-height: 100vh; ELIMINADO en general */
+    }
+
+    /* Sección Bienvenida */
+    #Bienvenida {
+      padding-top: 100px; /* Ajuste para el nav fijo */
+      background-image: url("img/FONDO BIENVENIDA.jpg");
+      background-size: 2000px 800px;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 100vh; /* Se mantiene en Bienvenida */
+    }
+
+    /* Header */
+    header {
+      background-color: deeppink;
+      text-align: center;
+      margin-bottom: 50px;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    header p {
+      font-size: 120px;
+      color: white;
+      margin: 0;
+      font-weight: bold;
+    }
+    
+    /* Rectángulos negros */
+    .rectangulo {
+      width: 90%;
+      background-color: black;
+      margin: 40px auto;
+      padding: 20px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .rectangulo span {
+      color: hotpink;
+      font-size: 20px;
+    }
+
+    /* Contenedor hipertexto */
+    .contenedor-hipertexto {
+      display: flex;
+      align-items: flex-start;
+      gap: 30px;
+      margin: 20px 40px;
+      flex-wrap: wrap;
+    }
+
+    .recuadro-rosa {
+      width: 300px;
+      height: 200px;
+      background-color: deeppink;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+    }
+
+    .titulo-recuadro {
+      font-size: 50px;
+      color: black;
+      margin: 0;
+      text-align: center;
+    }
+
+    .texto-explicativo, .texto {
+      max-width: 800px;
+    }
+
+    .texto-explicativo p, .texto p {
+      font-size: 18px;
+      text-align: justify;
+      margin: 0;
+    }
+
+    /* Contenedor secciones */
+    .contenedor-secciones {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    /* Recuadros */
+    .recuadro-actividad, .recuadro-shortcuts, .recuadro-negro, .recuadro-rosa-bocetos, .recuadro-rosa-joan {
+      width: 500px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 35px;
+      border-radius: 5px;
+      text-align: center;
+    }
+
+    .recuadro-actividad { background-color: black; color: deeppink; }
+    .recuadro-shortcuts { background-color: deeppink; color: white; }
+    .recuadro-negro { background-color: black; color: hotpink; }
+    .recuadro-rosa-bocetos { background: linear-gradient(90deg, hotpink, deeppink); color: black; margin: 0 auto; }
+    .recuadro-rosa-joan { background-color: deeppink; color: black; margin: 0 auto; }
+
+    /* Imágenes */
+    .seccion img, .img-joan {
+      margin-top: 10px;
+      max-width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .img-joan {
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    /* Footer */
+    footer {
+      background-color: #111;
+      color: white;
+      padding: 20px 0;
+      margin-top: 40px;
+      width: 100%;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .footer-container p { margin: 0; font-size: 14px; letter-spacing: 1px; }
+
+    /* Sección favicon */
+    .seccion-favicon {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      margin-top: 60px;
+    }
+
+    .recuadro-negro {
+      background-color: #000;
+      color: #ff69b4;
+      text-align: center;
+      padding: 80px 20px;
+      border-radius: 12px;
+      width: 45%;
+    }
+
+    .recuadro-negro h2 { font-size: 32px; font-weight: 600; margin: 0; }
+
+    .imagen-favicon {
+      width: 45%;
+      height: auto;
+    }
+
+    .imagen-favicon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    @media (max-width: 768px) {
+      header { height: 200px; }
+      header p { font-size: 60px; }
+      nav ul { flex-wrap: wrap; gap: 15px; }
+      .recuadro-actividad, .recuadro-shortcuts, .recuadro-negro, 
+      .recuadro-rosa-bocetos, .recuadro-rosa-joan { width: 100%; font-size: 25px; }
+      .titulo-recuadro { font-size: 35px; }
+      .seccion-favicon { flex-direction: column; }
+      .recuadro-negro, .imagen-favicon { width: 90%; }
+    }
+
+    /* Sección con fondo y overlay */
+    .fondo-seccion {
+      position: relative;
+      background-image: url('img/diseno.jpg');
+      background-size: cover;
+      background-position: center;
+      width: 100%;
+      height: 500px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+    }
+
+    .fondo-seccion .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(159, 101, 130, 0.5);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      z-index: 1;
+    }
+
+    .fondo-seccion .overlay h2,
+    .fondo-seccion .overlay p {
+      position: relative; /* que z-index funcione */
+      z-index: 2;
+      margin: 10px 0;
+    }
+
+    .imagenes-verticales {
+      display: flex;
+      flex-direction: column; /* apila las imágenes verticalmente */
+      align-items: center; /* centrar horizontalmente */
+      gap: 20px; /* espacio entre imágenes */
+    }
+
+    .imagenes-verticales img {
+      width: 80%; /* ancho de las imágenes */
+      height: auto; /* mantiene proporción */
+      border-radius: 12px;/* bordes redondeados opcionales */
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2); /* sombra ligera */
+      object-fit: cover;
+    }
+
+    /* Responsivo para celulares*/
+    @media (max-width: 768px) {
+      .imagenes-verticales img {
+        width: 95%;
+      }
+    }
+
+    .rectangulo-rosa-ancho {
+      width: 100%; /* ocupa todo el ancho de la pantalla */
+      max-width: 1600px; /* opcional: limitar ancho máximo */
+      height: auto; 
+      background-color: deeppink; /* color rosa */
+      color: rgb(0, 0, 0); /* letras negras */
+      font-family: 'Open Sans', sans-serif; 
+      font-size: 30px; /* tamaño del texto */
+      font-weight: 600;
+      text-align: center;
+      padding: 15px 20px; /* Reducción de padding */
+      border-radius: 20px; /* esquinas redondeadas */
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2); /* sombra ligera */
+    }
+
+    .img-figma {
+      display: block;
+      margin: 0 auto;
+      max-width: 90%;
+      height: auto;
+    }
+
+    /* ======== SECCIÓN DEL VIDEO ======== */
+#video-seccion {
+  background-color: #fafafa;
+  padding: 60px 20px;
+  border-top: 2px solid #ddd;
+}
+
+#video-seccion h2 {
+  font-size: 2rem;
+  color: #222;
+  margin-bottom: 10px;
+}
+
+#video-seccion p {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+}
+
+.video-muestra {
+  width: 80%;
+  max-width: 800px;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+
+    
+  </style>
+</head>
+
+<body>
+  <nav>
+    <ul>
+      <li><a href="#Bienvenida">Bienvenida</a></li>
+      <li><a href="#Bitacora">Bitácora</a></li>
+      <li><a href="#Antecedentes">Antecedentes</a></li>
+      <li><a href="#Actividad conceptos">Actividad conceptos</a></li>
+      <li><a href="#Shortcuts">Shortcuts</a></li>
+      <li><a href="#Figma">Figma</a></li>
+      <li><a href="#Diagrama de arquitectura">Diagrama de arquitectura</a></li>
+      <li><a href="#Diagrama de flujo">Diagrama de flujo</a></li>
+      <li><a href="#IA">IA</a></li>
+      <li><a href="#Diagrama estructura">Diagrama estructura</a></li>
+      <li><a href="#Bocetos">Bocetos</a></li>
+    </ul>
+  </nav>
+
+  <section id="Bienvenida">
+    <h1>Bienvenido a mi Página Web</h1>
+    <p>No es mucho, pero es trabajo honesto :C</p>
+  </section>
+
+  <header id="Bitacora">
+    <p>BITÁCORA</p>
+  </header> 
+
+  <div class="rectangulo">
+    <span><strong>Nombre:</strong> Victoria Payán García</span>
+    <span><strong>Matrícula:</strong> 215662</span>
+    <span><strong>Materia:</strong> Diseño Web</span>
+    <span><strong>Grupo:</strong> BL1</span>
+    <span><strong>Fecha:</strong> 10/09/25</span>
+  </div>
+
+  <section id="Antecedentes" style="padding-top: 20px; padding-bottom: 20px;"> 
+    <div class="rectangulo" style="margin-top: 0; margin-bottom: 20px;">
+      <span><strong>ANTECEDENTES DEL DISEÑO WEB</strong></span>
+    </div>
+
+    <div class="contenedor-hipertexto">
+      <div class="recuadro-rosa">
+        <p class="titulo-recuadro">Hipertexto</p>
+      </div>
+      <div class="texto">
+        <p>
+          El hipertexto es texto que contiene enlaces a otros textos, tratandose asi de una estructura no secuencial 
+          que permite crear, agregar, enlazar y compartir informacion de diversas fuentes por medio de enlaces asociativos 
+          y redes sociales. Si el usuario selecciona un hipervinculo, el programa muestra el documento enlazado.
+        </p>
+      </div>
+    </div>
+
+    <div class="contenedor-hipertexto">
+      <div class="recuadro-rosa">
+        <p class="titulo-recuadro">Prototipado</p>
+      </div>
+      <div class="texto">
+        <p>
+          Se define como una tecnica industrial en donde se crea un modelo tomando como referencia un producto 
+          para analizar su funcionalidad una vez este materializado. Se trata de un proceso planificado en el que 
+          se toman en cuenta distintos factores para determinar la utilidad y eficacia de un artículo. 
+          Esto se efectúa antes de que llegue a la fase de produccion final.
+        </p>
+      </div>
+    </div>
+
+    <div class="contenedor-hipertexto">
+      <div class="recuadro-rosa">
+        <p class="titulo-recuadro">UX</p>
+      </div>
+      <div class="texto">
+        <p>
+          UX (User Experience o Experiencia de Usuario) se refiere a la percepcion y respuesta 
+          que tiene una persona al interactuar con un producto, sistema o servicio. 
+          Incluye aspectos de usabilidad, accesibilidad y diseño que buscan garantizar 
+          que la experiencia sea eficiente, satisfactoria y significativa para el usuario.
+        </p>
+      </div>
+    </div>
+  </section>
+  
+  <section id="Actividades-Shortcuts" style="padding-top: 20px;">
+    <div class="contenedor-secciones">
+      <div id="Actividad conceptos" class="seccion" style="padding: 0;">
+        <div class="recuadro-actividad">Actividad conceptos</div>
+        <img src="img/Conceptos.jpg" alt="Imagen Actividad" class="img-actividad">
+      </div>
+      <div id="Shortcuts" class="seccion" style="padding: 0;">
+        <div class="recuadro-shortcuts">Shortcuts</div>
+        <img src="img/ShortcutsMac.png" alt="Imagen Shortcuts" class="img-shortcuts">
+      </div>
+    </div>
+  </section>
+
+
+  <section id="Figma">
+    <div class="recuadro-shortcuts">Figma</div>
+    <img src="img/figma.png" alt="Imagen Figma" class="img-figma">
+  </section>
+
+  <section id="Diagrama de arquitectura">
+    <div class="recuadro-shortcuts">Diagrama de Arquitectura de pagina web</div>
+    <div style="text-align: center;">
+      <img src="img/SHEIN.jpg" alt="Diagrama Arquitectura" class="img-diagrama" style="margin-top: 20px; max-width: 90%; height: auto;">
+    </div>
+  </section>
+
+  <section id="Diagrama de flujo">
+    <div class="recuadro-shortcuts">Diagrama de flujo</div>
+    <div style="text-align: center;">
+      <img src="img/Cuadro.jpg" alt="Imagen nueva centrada" 
+           style="max-width: 1000px; height: auto; object-fit: cover; margin-top: 20px;">
+    </div>
+  </section>
+  
+  <section id="IA">
+    <div class="rectangulo">
+      <span><strong>Tema de la IA</strong></span>
+    </div>
+    
+    <div class="contenedor-secciones" style="justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 0;">
+      <img src="img/FlowChart.png" alt="Imagen 1" style="object-fit: cover; max-width: 45%;">
+      <img src="img/RevistaIA.png" alt="Imagen 2" style="object-fit: cover; max-width: 45%;">
+    </div>
+    
+    <div class="contenedor-hipertexto" style="justify-content: center; margin-top: 20px; margin-left: 0; margin-right: 0;">
+      <div class="texto-explicativo" style="max-width: 800px; text-align: justify;">
+        <p>
+          Nuestro equipo llego a la conclusion de que la Inteligencia Artificial no puede ser una artista, ni puede reemplazarnos como diseñadores graficos porque nosotros como humanos, comprendemos emociones, cultura, tendencias y significados que una IA no siempre puede captar y que no logra transmitir. Podemos usar y adaptarnos a la Inteligencia Artificial como una herramienta, pero nunca podra hacer en su totalidad el trabajo de un artista o de un diseñador.
+        </p>
+      </div>
+    </div>
+  </section>
+  
+  <section id="Diagrama estructura">
+    <div class="rectangulo">
+      <span><strong>Diagrama estructura</strong></span>
+    </div>
+    <div style="text-align: center;">
+      <img src="img/Diagrama.jpg" alt="Imagen diagrama" style="max-width: 1000px; height: auto; object-fit: cover;">
+    </div>
+  </section>
+
+  <section id="Bocetos">
+    <div class="recuadro-rosa-bocetos">BOCETOS</div>
+    <div class="contenedor-secciones" style="justify-content: center; gap: 20px; flex-wrap: wrap;">
+      <img src="img/Boceto 1.jpeg" alt="Imagen 1" style="max-width: 400px; height: auto; object-fit: cover;">
+      <img src="img/boceto 2.jpeg" alt="Imagen 2" style="max-width: 400px; height: auto; object-fit: cover;">
+      <img src="img/boceto 3.jpeg" alt="Imagen 3" style="max-width: 400px; height: auto; object-fit: cover;">
+    </div>
+  </section>
+
+  <section id="BocetosFinos">
+    <div class="recuadro-negro">BOCETOS FINOS</div>
+    <div class="contenedor-secciones" style="justify-content: center; gap: 20px; flex-wrap: wrap;">
+      <img src="img/1.jpg" alt="Imagen 1" style="object-fit: cover; max-width: 45%;">
+      <img src="img/2.jpg" alt="Imagen 2" style="object-fit: cover; max-width: 45%;">
+    </div>
+  </section>
+
+  <section id="GraficoJoanAcosta">
+    <div class="recuadro-rosa-joan">GRAFICO DE JOAN ACOSTA</div>
+    <div style="text-align: center; margin-top: 20px;">
+      <img src="img/Grafico.png" alt="Gráfico de Joan Acosta" class="img-joan">
+    </div>
+  </section>
+
+  <section class="seccion-favicon" id="Favicon" style="padding-top: 0;">
+    <div class="recuadro-negro">
+      <h2>Retícula de favicon</h2>
+    </div>
+    <div class="imagen-favicon">
+      <img src="img/logo vico.jpg" alt="Retícula de favicon">
+    </div>
+  </section>
+
+  <section id="NuevaSeccion" class="fondo-seccion" style="padding: 0;">
+    <div class="overlay">
+      <h2>STATIC/FIXED/STICKY</h2>
+      <p>Conceptos y definiciones.</p>
+    </div>
+  </section>
+
+  <section id="SeccionImagenes" style="padding: 50px 20px; background-color: #f2f2f2;">
+    <h2 style="text-align: center; margin-bottom: 50px;">DEFINICIONES</h2>
+    <div class="imagenes-verticales">
+      <img src="img/Static.png" alt="Imagen 1">
+      <img src="img/Fixed.png" alt="Imagen 2">
+      <img src="img/Sticky.png" alt="Imagen 3">
+    </div>
+  </section>
+
+  <section id="PrototipadoAltaFidelidad" style="padding-top: 10px; padding-bottom: 30px; display: flex; flex-direction: column; align-items: center;">
+    <div class="rectangulo-rosa-ancho" 
+      style="background-color: #ff3e8b; color: white; font-weight: bold; padding: 15px 40px; border-radius: 8px; font-family: 'Open Sans', sans-serif; text-align: center;">
+      PROTOTIPADO DE ALTA FIDELIDAD
+    </div>
+    <div style="display: flex; justify-content: center; align-items: center; gap: 20px; padding: 20px 0; margin-top: 10px; max-width: 1200px; width: 100%;">
+      <img src="img/ALTA FIDELIDAD 1.jpg" alt="Imagen izquierda" style="width: 45%; max-width: 500px; border-radius: 10px;">
+      <img src="img/ALTA FIDELIDAD 2.jpg" alt="Imagen derecha" style="width: 45%; max-width: 500px; border-radius: 10px;">
+    </div>
+  </section>
+
+  <section id="Mockup" style="padding-top: 10px; padding-bottom: 30px; display: flex; flex-direction: column; align-items: center;">
+    <div class="rectangulo-rosa-ancho" 
+      style="background-color: #ff3e8b; color: white; font-weight: bold; padding: 15px 40px; border-radius: 8px; font-family: 'Open Sans', sans-serif; text-align: center;">
+      MOCKUP
+    </div>
+    <div style="display: flex; justify-content: center; align-items: center; padding: 20px 0; margin-top: 10px;">
+      <img src="img/Mockup.jpg" alt="Mockup" style="max-width: 700px; width: 90%; border-radius: 10px;">
+    </div>
+  </section>
+
+  <section id="FueraDeLaCaja" style="padding-top: 10px; padding-bottom: 30px; display: flex; justify-content: center;">
+    <div class="rectangulo-rosa-ancho" 
+      style="background-color: #ff3e8b; color: white; font-weight: bold; padding: 15px 40px; border-radius: 8px; font-family: 'Open Sans', sans-serif; text-align: center;">
+      DISEÑO DE PAGINA "Fuera de la caja"
+    </div>
+  </section>
+
+ <section id="PDF" style="padding: 40px 0; display: flex; justify-content: center;">
+  <iframe 
+    src="archivos/pagina-fuera-de-la-caja.pdf" 
+    width="80%" 
+    height="600px" 
+    style="border: none; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+  </iframe>
+</section>
+
+  <section id="AntesDespues" style="padding: 30px 0; display: flex; justify-content: center;">
+  <div class="rectangulo-rosa-ancho" 
+       style="background-color: #ff3e8b; color: white; font-weight: bold; padding: 15px 40px; border-radius: 8px; font-family: 'Open Sans', sans-serif; text-align: center;">
+    ANTES/ DESPUÉS
+  </div>
+</section>
+
+<section id="PDF" style="padding: 40px 0; display: flex; justify-content: center;">
+  <iframe 
+    src="archivos/antes-despues-bitacora.pdf" 
+    width="80%" 
+    height="600px" 
+    style="border: none; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+  </iframe>
+
+</section>
+<section id="Página " style="padding-top: 10px; padding-bottom: 30px; display: flex; flex-direction: column; align-items: center;">
+    <div class="rectangulo-rosa-ancho" 
+      style="background-color: #000000; color: rgb(244, 33, 138); font-weight: bold; padding: 15px 40px; border-radius: 8px; font-family: 'Open Sans', sans-serif; text-align: center;">
+      PÁGINA IA  
+      </section>
+
+  <section id="Antes" style="padding: 15px 0; display: flex; justify-content: center;">
+  <div class="rectangulo-rosa-ancho" 
+       style="background-color: #ff3e8b; color: white; font-weight: bold; padding: 15px 20px; border-radius: 8px; font-family: 'Open Sans', sans-serif; text-align: center;">
+    ANTES
+  </div>
+</section>
+<div style="display: flex; justify-content: center; align-items: center; padding: 20px 0; margin-top: 10px;">
+      <img src="img/CapturaNuevaPagina.PNG" alt="CapturaPagina" style="max-width: 700px; width: 90%; border-radius: 10px;">
+    </div>
+  </section>
+
+  <section id="Despues" style="padding: 15px 0; display: max; justify-content: center;">
+  <div class="rectangulo-rosa-ancho" 
+       style="background-color: #ff3e8b; color: white; font-weight: bold; padding: 15px 20px; border-radius: 8px; font-family: 'Open Sans', sans-serif; text-align: center;">
+    DESPUÉS
+
+  </div>
+
+  <!-- VIDEO DE FONDO -->
+  <video autoplay muted loop id="video-fondo">
+    <source src="video/Página IA.mp4" type="video/mp4">
+   
+  </video>
+
+ <section id="COLORES Y COMPETIDORES LINK" style="padding: 15px 0; display: max; justify-content: center;">
+  <div class="rectangulo-rosa-ancho" 
+       style="background-color: hsl(336, 100%, 62%); color: white; font-weight: bold; padding: 15px 20px; border-radius: 8px; font-family: 'Open Sans', sans-serif; text-align: center;">
+    LINK COLORES Y COMPETIDORES 
+
+    <!-- Espacio para el enlace -->
+  <div style="margin-top: 20px; text-align: center;">
+    <a href="https://www.canva.com/design/DAG1r7xKEjw/MqSau57WjPxYtqJsT62GVg/view?utm_content=DAG1r7xKEjw&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hc040f469c3" 
+       target="_blank"
+       style="color: #ffffff; text-decoration: none; font-weight: 600; font-family: 'Open Sans', sans-serif; font-size: 1.1rem;">
+       🔗 Ver diseño en Canva
+    </a>
+  </div>
+</section>
+
+<section id="codigos-color" style="padding: 40px 0; background-color: #fff; text-align: center; font-family: 'Open Sans', sans-serif;">
+  <h2 style="color: #333; margin-bottom: 25px;">Códigos de color en Visual Studio Code</h2>
+
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; max-width: 1000px; margin: 0 auto;">
+    
+    <!-- HEXADECIMAL -->
+    <div style="background-color: #f7f7f7; border-radius: 10px; padding: 20px; width: 280px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+      <div style="width: 100%; height: 80px; background-color: #3498db; border-radius: 6px; margin-bottom: 10px;"></div>
+      <h3 style="color: #ff3e8b;">Hexadecimales</h3>
+      <p style="font-size: 0.95rem; color: #555;">Se representan con un símbolo <b>#</b> seguido de seis caracteres que combinan números y letras.<br><b>Ejemplo:</b> #3498db</p>
+    </div>
+
+    <!-- KEYWORDS -->
+    <div style="background-color: #f7f7f7; border-radius: 10px; padding: 20px; width: 280px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+      <div style="width: 100%; height: 80px; background-color: lightgreen; border-radius: 6px; margin-bottom: 10px;"></div>
+      <h3 style="color: #ff3e8b;">Keywords</h3>
+      <p style="font-size: 0.95rem; color: #555;">Usan nombres de colores predefinidos por CSS como <b>red</b>, <b>blue</b>, <b>green</b> o <b>lightgreen</b>.</p>
+    </div>
+
+    <!-- RGB -->
+    <div style="background-color: #f7f7f7; border-radius: 10px; padding: 20px; width: 280px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+      <div style="width: 100%; height: 80px; background-color: rgb(255, 99, 71); border-radius: 6px; margin-bottom: 10px;"></div>
+      <h3 style="color: #ff3e8b;">RGB</h3>
+      <p style="font-size: 0.95rem; color: #555;">Define los colores según la cantidad de rojo, verde y azul.<br><b>Ejemplo:</b> rgb(255, 99, 71)</p>
+    </div>
+
+    <!-- RGBA -->
+    <div style="background-color: #f7f7f7; border-radius: 10px; padding: 20px; width: 280px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+      <div style="width: 100%; height: 80px; background-color: rgba(255, 99, 71, 0.6); border-radius: 6px; margin-bottom: 10px;"></div>
+      <h3 style="color: #ff3e8b;">RGBA</h3>
+      <p style="font-size: 0.95rem; color: #555;">Similar a RGB, pero con un valor extra (<b>a</b>) para la transparencia.<br><b>Ejemplo:</b> rgba(255, 99, 71, 0.6)</p>
+    </div>
+
+    <!-- HSL -->
+    <div style="background-color: #f7f7f7; border-radius: 10px; padding: 20px; width: 280px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+      <div style="width: 100%; height: 80px; background-color: hsl(200, 100%, 50%); border-radius: 6px; margin-bottom: 10px;"></div>
+      <h3 style="color: #ff3e8b;">HSL</h3>
+      <p style="font-size: 0.95rem; color: #555;">Usa matiz (<b>hue</b>), saturación y luminosidad.<br><b>Ejemplo:</b> hsl(200, 100%, 50%)</p>
+    </div>
+
+    <!-- HSLA -->
+    <div style="background-color: #f7f7f7; border-radius: 10px; padding: 20px; width: 280px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+      <div style="width: 100%; height: 80px; background-color: hsla(200, 100%, 50%, 0.5); border-radius: 6px; margin-bottom: 10px;"></div>
+      <h3 style="color: #ff3e8b;">HSLA</h3>
+      <p style="font-size: 0.95rem; color: #555;">Es igual que HSL, pero incluye transparencia con el valor <b>a</b>.<br><b>Ejemplo:</b> hsla(200, 100%, 50%, 0.5)</p>
+    </div>
+
+  </div>
+</section>
+
+  <footer>
+    <div class="footer-container">
+      <p>2025 Mi Sitio Web | Todos los derechos reservados</p>
+      <div class="footer-icons">
+        <i data-feather="instagram"></i>
+        <i data-feather="facebook"></i>
+        <i data-feather="mail"></i>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
